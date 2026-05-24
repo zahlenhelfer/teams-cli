@@ -22,16 +22,19 @@ class TeamsAPI:
         url = f"{self.base_url}{endpoint}"
         try:
             if method == "GET":
-                response = requests.get(url)
+                response = requests.get(url, timeout=(5, 30))
             elif method == "POST":
-                response = requests.post(url, json=data, headers={"Content-Type": "application/json"})
+                response = requests.post(url, json=data, headers={"Content-Type": "application/json"}, timeout=(5, 30))
             elif method == "DELETE":
-                response = requests.delete(url)
+                response = requests.delete(url, timeout=(5, 30))
             else:
                 raise ValueError(f"Unsupported method: {method}")
                 
             response.raise_for_status()
             return response.json()
+        except requests.exceptions.Timeout:
+            print(f"❌ Error: Request to {self.base_url} timed out")
+            sys.exit(1)
         except requests.exceptions.ConnectionError:
             print(f"❌ Error: Could not connect to API at {self.base_url}")
             print("   Make sure the Teams API is running")
