@@ -24,6 +24,10 @@ jobs:
           - os: macos-latest
             artifact_name: teams-cli-darwin-arm64
             strip: false
+          - os: windows-latest
+            artifact_name: teams-cli-windows-amd64
+            strip: false
+            exe_ext: .exe
 
     steps:
       - uses: actions/checkout@v6
@@ -52,6 +56,7 @@ jobs:
         run: pip install -r requirements.txt pyinstaller
 
       - name: Inject version
+        shell: bash
         run: |
           VERSION=${GITHUB_REF_NAME#v}
           python3 -c "
@@ -60,6 +65,7 @@ jobs:
           "
 
       - name: Build binary
+        shell: bash
         run: |
           pyinstaller --onefile \
             --name ${{ matrix.artifact_name }} \
@@ -81,6 +87,7 @@ jobs:
             teams_cli.py
 
       - name: Generate SBOM
+        if: runner.os != 'Windows'
         run: |
           curl -sSfL https://raw.githubusercontent.com/anchore/syft/main/install.sh | sh -s -- -b /usr/local/bin
           syft scan file:dist/${{ matrix.artifact_name }} \
@@ -89,10 +96,11 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.artifact_name }}
-          path: dist/${{ matrix.artifact_name }}
+          name: ${{ matrix.artifact_name }}${{ matrix.exe_ext }}
+          path: dist/${{ matrix.artifact_name }}${{ matrix.exe_ext }}
 
       - uses: actions/upload-artifact@v4
+        if: runner.os != 'Windows'
         with:
           name: sbom-${{ matrix.artifact_name }}
           path: sbom-${{ matrix.artifact_name }}.cdx.json
