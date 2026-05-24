@@ -8,6 +8,9 @@ on:
 permissions:
   contents: write
 
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
 jobs:
   build:
     name: Build (${{ matrix.artifact_name }})
@@ -78,12 +81,11 @@ jobs:
             teams_cli.py
 
       - name: Generate SBOM
-        uses: anchore/sbom-action@v0
-        with:
-          path: dist/${{ matrix.artifact_name }}
-          format: cyclonedx-json
-          output-file: sbom-${{ matrix.artifact_name }}.cdx.json
-          upload-artifact: false
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/anchore/syft/main/install.sh | sh -s -- -b /usr/local/bin
+          syft scan file:dist/${{ matrix.artifact_name }} \
+            -o cyclonedx-json \
+            --output sbom-${{ matrix.artifact_name }}.cdx.json
 
       - uses: actions/upload-artifact@v4
         with:
