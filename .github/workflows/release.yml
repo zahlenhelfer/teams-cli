@@ -85,7 +85,7 @@ jobs:
           curl -sSfL https://raw.githubusercontent.com/anchore/syft/main/install.sh | sh -s -- -b /usr/local/bin
           syft scan file:dist/${{ matrix.artifact_name }} \
             -o cyclonedx-json \
-            --output sbom-${{ matrix.artifact_name }}.cdx.json
+            --file sbom-${{ matrix.artifact_name }}.cdx.json
 
       - uses: actions/upload-artifact@v4
         with:
