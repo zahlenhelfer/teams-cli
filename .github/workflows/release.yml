@@ -60,8 +60,8 @@ jobs:
         run: |
           VERSION=${GITHUB_REF_NAME#v}
           python3 -c "
-          content = open('teams_cli.py').read().replace('__version__ = \"0.0.0\"', '__version__ = \"$VERSION\"')
-          open('teams_cli.py', 'w').write(content)
+          content = open('teams_cli.py', encoding='utf-8').read().replace('__version__ = \"0.0.0\"', '__version__ = \"$VERSION\"')
+          open('teams_cli.py', 'w', encoding='utf-8').write(content)
           "
 
       - name: Build binary
