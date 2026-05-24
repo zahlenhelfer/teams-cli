@@ -54,6 +54,24 @@ python teams_cli.py --url http://teams-api.staging.example.com list
 
 ## Installation
 
+### Pre-built binaries
+
+Download the latest binary for your platform from the [releases page](../../releases/latest):
+
+| Platform | File |
+|----------|------|
+| Linux (amd64) | `teams-cli-linux-amd64` |
+| macOS (Apple Silicon) | `teams-cli-darwin-arm64` |
+| Windows (amd64) | `teams-cli-windows-amd64.exe` |
+
+On Linux and macOS, make the binary executable after downloading:
+
+```bash
+chmod +x teams-cli-linux-amd64   # or teams-cli-darwin-arm64
+```
+
+### From source
+
 ```bash
 pip install -r requirements.txt
 chmod +x teams_cli.py
