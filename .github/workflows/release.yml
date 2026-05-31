@@ -94,12 +94,12 @@ jobs:
             -o cyclonedx-json \
             --file sbom-${{ matrix.artifact_name }}.cdx.json
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.artifact_name }}${{ matrix.exe_ext }}
           path: dist/${{ matrix.artifact_name }}${{ matrix.exe_ext }}
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: runner.os != 'Windows'
         with:
           name: sbom-${{ matrix.artifact_name }}
